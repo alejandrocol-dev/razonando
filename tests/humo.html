@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Prueba de humo</title>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+</head><body>
+<pre id="reporte">corriendo…</pre>
+<script type="module">
+// Abre todas las lecciones, arma su contenido y su práctica, corre los generadores y anota errores.
+// Se mira en el navegador o con Chrome sin ventana: --headless --dump-dom tests/humo.html
+import { LECCIONES } from '../src/temario/temario.js';
+import { montarPractica } from '../src/widgets/practica.js';
+import { crearAzar } from '../src/nucleo/azar.js';
+const avisos = [];
+console.warn = (...a) => { avisos.push(a.map(String).join(' ')); };
+addEventListener('error', (e) => avisos.push(`error suelto: ${e.message}`));
+addEventListener('unhandledrejection', (e) => avisos.push(`promesa: ${e.reason?.message ?? e.reason}`));
+const solo = new URLSearchParams(location.search).get('u');
+const out = [];
+for (const l of LECCIONES) {
+  if (solo && String(l.unidad.n) !== solo) continue;
+  try {
+    const mod = await import(`../src/temario/u${l.unidad.n}/${l.id}.js`);
+    const caja = document.createElement('div');
+    caja.append(...mod.contenido().flat(Infinity));
+    document.body.append(caja);
+    let gens = 0;
+    if (mod.practica) {
+      caja.append(montarPractica(l.clave, mod.practica));
+      for (const e of mod.practica) if (e.tipo === 'gen') for (let i = 0; i < 12; i += 1) { const x = e.generar(crearAzar(i + 1)); if (!x.p || x.e === undefined) throw new Error('generador incompleto'); gens += 1; }
+    }
+    const malos = [...caja.querySelectorAll('.katex-error')];
+    out.push(`${l.clave}: ok · secciones ${caja.querySelectorAll(':scope > section').length} · ejercicios ${mod.practica?.length ?? 0} · generados ${gens} · katex con error ${malos.length}`);
+    malos.slice(0, 5).forEach((e) => out.push(`   katex: ${e.getAttribute('title')}`));
+    caja.remove();
+  } catch (e) { out.push(`${l.clave}: ${/Failed to fetch dynamically imported/.test(e.message) ? 'pendiente' : `ERROR ${e.message}`}`); }
+}
+// Los TP paso a paso, el laboratorio y las notas.
+const extra = async (nombre, armar) => {
+  try {
+    const caja = document.createElement('div');
+    document.body.append(caja);
+    const n = await armar(caja);
+    const malos = [...caja.querySelectorAll('.katex-error')];
+    out.push(`${nombre}: ok${n !== undefined ? ` · ${n}` : ''} · katex con error ${malos.length}`);
+    malos.slice(0, 5).forEach((e) => out.push(`   katex: ${e.getAttribute('title')}`));
+    caja.remove();
+  } catch (e) { out.push(`${nombre}: ERROR ${e.message}`); }
+};
+if (!solo || solo === 'tp') for (let n = 1; n <= 6; n += 1) {
+  await extra(`tp${n}`, async (caja) => { const { montarTp } = await import('../src/vistas/tp.js'); const { unidad } = await import('../src/temario/temario.js'); await montarTp(caja, unidad(n)); return `ejercicios ${caja.querySelectorAll('.tp-ej').length}`; });
+}
+if (!solo || solo === 'lab') {
+  const { HERRAMIENTAS } = await import('../src/temario/temario.js');
+  for (const x of [{ id: null }, ...HERRAMIENTAS]) await extra(`lab/${x.id ?? 'portada'}`, async (caja) => { const { montarLab } = await import('../src/vistas/lab.js'); await montarLab(caja, x.id); return `láminas ${caja.querySelectorAll('.lamina').length}`; });
+  await extra('notas', async (caja) => { const { vistaNotas } = await import('../src/vistas/notas.js'); caja.append(...vistaNotas()); return `notas ${caja.querySelectorAll('.nota-item').length}`; });
+}
+await new Promise((ok) => setTimeout(ok, 300));
+document.getElementById('reporte').textContent = [...out, ...avisos.map((a) => `AVISO ${a}`), 'fin'].join('\n');
+</script></body></html>

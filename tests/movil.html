@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Desbordes en celular</title></head><body>
+<pre id="reporte">corriendo…</pre>
+<script type="module">
+// Abre cada ruta en un marco de 390 px y anota si algo se sale de costado (y qué). ?ancho=360 para probar otro ancho.
+const ancho = Number(new URLSearchParams(location.search).get('ancho') ?? 390);
+const RUTAS = ['', 'u/1', 'u/6', 'u/1/tablas', 'u/1/circuitos', 'u/2/operaciones', 'u/3/propiedades', 'u/4/composicion', 'u/5/resolver', 'u/6/grafos', 'u/6/caminos', 'u/6/isomorfismo', 'u/6/digrafos',
+  'u/6/arboles', 'u/6/recorridos', 'u/1/tp', 'u/3/tp', 'u/4/tp', 'u/6/tp', 'lab', 'lab/verdad', 'lab/estructuras', 'lab/relaciones', 'lab/grafos', 'notas'];
+const ver = new URLSearchParams(location.search).get('ver');
+// ?ver=u/6/euler&alto=2400 muestra solo esa ruta en un marco del ancho pedido, para sacarle una captura.
+if (ver !== null) {
+  document.body.style.margin = '0';
+  document.getElementById('reporte').remove();
+  document.body.append(Object.assign(document.createElement('iframe'), { src: `../index.html#/${ver}`, width: ancho, height: Number(new URLSearchParams(location.search).get('alto') ?? 2000), style: 'border:0;display:block' }));
+  throw new Error('solo ver');
+}
+const out = [];
+const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+for (const r of RUTAS) {
+  const f = Object.assign(document.createElement('iframe'), { src: `../index.html#/${r}`, width: ancho, height: 800 });
+  document.body.append(f);
+  await new Promise((ok) => { f.onload = ok; });
+  await espera(1800);
+  const doc = f.contentDocument;
+  const ancho2 = doc.documentElement.scrollWidth;
+  const culpables = ancho2 > ancho ? [...doc.querySelectorAll('main *')].filter((el) => {
+    const b = el.getBoundingClientRect();
+    if (b.right <= ancho + 1 || b.width === 0) return false;
+    // Solo los que se salen sin estar dentro de una caja con scroll horizontal.
+    for (let p = el.parentElement; p && p !== doc.body; p = p.parentElement) { const ox = getComputedStyle(p).overflowX; if (ox === 'auto' || ox === 'scroll' || ox === 'hidden' || ox === 'clip') return false; }
+    return true;
+  }).slice(0, 4).map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} (${Math.round(el.getBoundingClientRect().right)} px)`) : [];
+  out.push(`#/${r}: ${ancho2 > ancho ? `SE SALE (${ancho2} px) ${culpables.join(' · ')}` : 'ok'}`);
+  f.remove();
+}
+document.getElementById('reporte').textContent = [...out, 'fin'].join('\n');
+</script></body></html>

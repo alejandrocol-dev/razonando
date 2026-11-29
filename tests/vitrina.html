@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Demos de la vitrina</title>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../styles/base.css"><link rel="stylesheet" href="../styles/sitio.css"><link rel="stylesheet" href="../styles/lecciones.css">
+<link rel="stylesheet" href="../styles/widgets.css"><link rel="stylesheet" href="../styles/vitrina.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<style>
+  body { padding: 16px; }
+  .rejilla { display: grid; grid-template-columns: repeat(3, 420px); gap: 16px; }
+  .caja { height: 400px; padding: 0 12px; border: 1px solid var(--borde-fuerte); border-radius: 6px; background: var(--superficie); }
+  .caja > p { margin: 8px 0 0; color: var(--t); font: 600 11px var(--mono); }
+  .caja .demo { height: calc(100% - 24px); }
+</style>
+</head><body>
+<div class="rejilla" id="rejilla"></div>
+<script type="module">
+// Monta las seis demos a la vez y les da unos latidos, para revisarlas en una sola captura (?latidos=N).
+import { DEMOS } from '../src/vitrina/demos.js';
+const latidos = Number(new URLSearchParams(location.search).get('latidos') ?? 3);
+const rejilla = document.getElementById('rejilla');
+for (const d of DEMOS) {
+  const demo = d.crear();
+  for (let i = 0; i < latidos; i += 1) demo.latir();
+  rejilla.append(Object.assign(document.createElement('div'), { className: 'caja' }));
+  const caja = rejilla.lastChild;
+  caja.dataset.u = d.u;
+  caja.append(Object.assign(document.createElement('p'), { textContent: `U${d.u} · ${d.titulo}` }), demo.el);
+}
+</script></body></html>
