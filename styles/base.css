@@ -1,0 +1,173 @@
+/* Razonando: tokens, tipografía y controles comunes.
+   Punto, línea y plano sobre negro sólido: los objetos de la materia (elementos, relaciones, conjuntos) son el lenguaje visual.
+   Paleta de seis tintas saturadas sobre el papel oscuro y cálido de Procesando: violeta = lo verdadero y lo que se toca;
+   coral, turquesa, rosa, ámbar y azul acompañan. Cada unidad tiene su tinta (--u1…--u6); una pieza la toma con data-u y la lee en --t.
+   Titulares en Bodoni Moda, texto en Instrument Sans, rótulos en Chivo Mono, matemática en KaTeX. Las cifras de tablas, matrices
+   y monedas van en la letra de las fórmulas (--cifra). Ninguna de las tres tiene el cero cruzado: en esta materia se confunde con ∅.
+   Sin cuadrícula, brillos ni degradados: filetes de 1 px, planos de color liso y puntos. */
+
+@font-face {
+  font-family: 'Simbolos'; font-display: swap; src: url('../vendor/fuentes/simbolos.woff2') format('woff2');
+  unicode-range: U+00AC, U+00B1, U+00D7, U+00F7, U+0394, U+03A0, U+03A3, U+03B4-03B5, U+03BB, U+03C3, U+03C6, U+2032-2033, U+2102-2124, U+2190-21FF, U+2200-22FF, U+2308-230B, U+25B3, U+25BD, U+27E8-27FF;
+}
+
+:root {
+  --fuente: 'Instrument Sans', 'Simbolos', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --titular: 'Bodoni Moda', 'Simbolos', Didot, 'Bodoni MT', Georgia, serif;
+  --mono: 'Chivo Mono', 'Simbolos', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --cifra: KaTeX_Main, 'Times New Roman', Times, serif;
+
+  --fondo: #161513;
+  --fondo-2: #121110;
+  --superficie: #1d1c19;
+  --superficie-2: #23221f;
+  --superficie-3: #2b2a26;
+  --borde: #2d2b27;
+  --borde-fuerte: #403d37;
+  --regla: #5c574e;
+  --tinta: #ece6d9;
+  --tinta-2: #bdb5a6;
+  --tinta-3: #8b8375;
+
+  --acento: #b983ff;
+  --acento-fuerte: #caa1ff;
+  --acento-tinta: #150e24;
+  --acento-suave: #26193d;
+  --ok: #5fdc8a;
+  --ok-suave: #0f2418;
+  --mal: #ff6676;
+  --mal-suave: #2c1119;
+
+  --u1: #b983ff; --u2: #ff8a5c; --u3: #2fd3c0; --u4: #ff6fb4; --u5: #f2b84b; --u6: #5ea8ff;
+  --t: var(--acento);
+  --t-suave: color-mix(in srgb, var(--t) 13%, var(--fondo));
+  --t-tinta: #0e0b16;
+
+  --radio: 6px;
+  --radio-m: 4px;
+  --radio-s: 3px;
+  --ancho: 1160px;
+  color-scheme: dark;
+}
+[data-u='1'] { --t: var(--u1); } [data-u='2'] { --t: var(--u2); } [data-u='3'] { --t: var(--u3); }
+[data-u='4'] { --t: var(--u4); } [data-u='5'] { --t: var(--u5); } [data-u='6'] { --t: var(--u6); }
+[data-u] { --t-suave: color-mix(in srgb, var(--t) 13%, var(--fondo)); }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; background: var(--fondo); }
+body {
+  margin: 0; font: 400 1.0625rem/1.65 var(--fuente); color: var(--tinta); background: var(--fondo);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+::selection { background: color-mix(in srgb, var(--acento) 34%, transparent); }
+img, svg { max-width: 100%; }
+h1, h2, h3, h4 { margin: 0 0 0.5em; font-family: var(--titular); font-weight: 500; line-height: 1.06; letter-spacing: -0.012em; text-wrap: balance; font-optical-sizing: auto; }
+h1 { font-size: clamp(2.3rem, 4.2vw + 0.6rem, 3.9rem); }
+h2 { font-size: clamp(1.7rem, 1.6vw + 1.1rem, 2.35rem); }
+h3 { font-size: 1.32rem; letter-spacing: 0; }
+p { margin: 0 0 1em; }
+a { color: var(--acento); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--acento-fuerte); }
+strong, b { font-weight: 700; }
+code { font: 500 0.92em var(--mono); padding: 0.06em 0.34em; border: 1px solid var(--borde); border-radius: var(--radio-s); background: var(--superficie-2); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.saltar { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 0.6rem 1rem; background: var(--acento); color: var(--acento-tinta); font-weight: 700; }
+.saltar:focus { left: 8px; top: 8px; }
+
+/* Matemática */
+/* La matemática no hereda las mayúsculas ni el espaciado de los rótulos: una n en un encabezado sigue siendo n. */
+.katex { font-size: 1.1em; text-transform: none; letter-spacing: 0; }
+.tabla thead th .katex { font-size: 1.45em; color: var(--tinta-2); }
+.mate { white-space: nowrap; }
+.mate-bloque { margin: 1.1rem 0; overflow-x: auto; overflow-y: hidden; padding: 0.15rem 0; }
+.mate-larga { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 0.1em 0; }
+.mate-bloque .katex-display { margin: 0; }
+
+/* Rótulos */
+.rotulo, .antetitulo { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.9rem; color: var(--t); font: 600 0.72rem/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.antetitulo::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.bajada { max-width: 62ch; margin: 0 0 1.4rem; color: var(--tinta-2); font-size: 1.16rem; line-height: 1.55; }
+.bajada-chica { max-width: 66ch; color: var(--tinta-2); }
+
+/* Botones */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 42px; padding: 0.5em 1.05em;
+  border: 1px solid var(--acento); border-radius: var(--radio-m); background: var(--acento); color: var(--acento-tinta);
+  font-weight: 700; font-size: 0.96rem; line-height: 1.2; text-decoration: none; transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+}
+.boton:hover { background: var(--acento-fuerte); border-color: var(--acento-fuerte); color: var(--acento-tinta); }
+.boton:active { transform: translateY(1px); }
+.boton.secundario { border-color: var(--borde-fuerte); background: transparent; color: var(--tinta); }
+.boton.secundario:hover { border-color: var(--tinta-2); background: var(--superficie-2); color: var(--tinta); }
+.boton.chico { min-height: 34px; padding: 0.3em 0.8em; font-size: 0.88rem; }
+.boton.grande { min-height: 52px; padding: 0.6em 1.3em; font-size: 1.02rem; }
+.boton[disabled] { opacity: 0.45; cursor: not-allowed; }
+.boton .icono { width: 1.1em; height: 1.1em; }
+.boton-texto { padding: 0; border: 0; background: none; color: var(--acento); font-weight: 700; text-decoration: underline; text-underline-offset: 0.18em; }
+.boton-icono {
+  display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid transparent; border-radius: var(--radio-m);
+  background: none; color: var(--tinta-2); transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.boton-icono:hover { background: var(--superficie-2); color: var(--tinta); }
+.boton-icono svg, .icono { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Campos */
+.campo { display: grid; gap: 0.3rem; min-width: 0; }
+.campo > span { color: var(--tinta-3); font: 600 0.68rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.entrada {
+  width: 100%; min-height: 42px; padding: 0.4em 0.7em; border: 1px solid var(--borde-fuerte); border-radius: var(--radio-m);
+  background: var(--fondo-2); color: var(--tinta); font: 500 1rem var(--mono); transition: border-color 0.15s;
+}
+.entrada:hover { border-color: var(--regla); }
+.entrada:focus { outline: none; border-color: var(--acento); }
+.entrada.chica { width: 5.2rem; text-align: center; }
+.entrada[aria-invalid='true'] { border-color: var(--mal); }
+select.entrada { font-family: var(--fuente); }
+
+/* Segmentado: elegir una de pocas opciones */
+.segmentado { display: inline-flex; flex-wrap: wrap; gap: 0; padding: 3px; border: 1px solid var(--borde-fuerte); border-radius: var(--radio-m); background: var(--fondo-2); }
+.segmentado button { min-height: 32px; padding: 0.2em 0.75em; border: 0; border-radius: var(--radio-s); background: none; color: var(--tinta-2); font-weight: 650; font-size: 0.88rem; transition: background 0.15s, color 0.15s; }
+.segmentado button:hover { color: var(--tinta); }
+.segmentado button[aria-pressed='true'] { background: var(--t); color: var(--t-tinta); }
+
+/* La moneda: un valor de verdad que se da vuelta. Llena = 1 (verdadero), hueca = 0 (falso). */
+.moneda {
+  position: relative; display: inline-grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; padding: 0;
+  border: 1.5px solid var(--borde-fuerte); border-radius: 50%; background: transparent; color: var(--tinta-3);
+  font: 700 1.2rem/1 var(--cifra); transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.28s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.moneda[aria-pressed='true'], .moneda.v1 { border-color: var(--acento); background: var(--acento); color: var(--acento-tinta); }
+button.moneda:hover { border-color: var(--tinta-2); }
+button.moneda[aria-pressed='true']:hover { border-color: var(--acento-fuerte); background: var(--acento-fuerte); }
+.moneda.gira { animation: girar 0.36s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.moneda.chica { width: 1.75rem; height: 1.75rem; font-size: 0.95rem; border-width: 1px; }
+@keyframes girar { 0% { transform: rotateY(0); } 50% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }
+.llave { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0; border: 0; background: none; color: var(--tinta); }
+.llave-nombre { font-size: 1.05rem; }
+
+/* Tablas */
+.tabla-envoltura { margin: 1.2rem 0; overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.96rem; }
+.tabla caption { padding-bottom: 0.5rem; color: var(--tinta-3); font: 600 0.72rem var(--mono); letter-spacing: 0.08em; text-align: left; text-transform: uppercase; }
+.tabla th, .tabla td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+.tabla thead th { border-bottom: 1px solid var(--regla); color: var(--tinta-3); font: 600 0.7rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.tabla tbody th { font-weight: 700; }
+.tabla.compacta { width: auto; }
+.tabla.compacta th, .tabla.compacta td { padding: 0.35rem 0.8rem; }
+.tabla.centrada th, .tabla.centrada td { text-align: center; }
+.tabla.leyes td:last-child { color: var(--t); font: 600 0.78rem var(--mono); letter-spacing: 0.04em; white-space: nowrap; }
+.tabla.leyes td { vertical-align: middle; }
+
+/* Estados para corregir */
+.bien { color: var(--ok); }
+.mal { color: var(--mal); }
+.dato { color: var(--acento); font-weight: 700; }
+.apagado { color: var(--tinta-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

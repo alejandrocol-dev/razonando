@@ -1,0 +1,10 @@
+{
+  "name": "razonando",
+  "private": true,
+  "type": "module",
+  "description": "Guía de estudio de Lógica y Estructuras Discretas (UTN-FRT). Sitio estático, sin build.",
+  "scripts": {
+    "test": "node tests/logica.test.js && node tests/conjuntos.test.js && node tests/algebra.test.js && node tests/relaciones.test.js && node tests/sucesiones.test.js && node tests/grafos.test.js",
+    "servir": "python -m http.server 8770"
+  }
+}
