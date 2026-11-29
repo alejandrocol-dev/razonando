@@ -1,0 +1,122 @@
+// TP 6 · Grafos, digrafos y árboles, resuelto paso a paso. Las figuras están transcriptas en u6/figuras.js.
+
+import { X, P } from './redaccion.js';
+import { grafoDefinicion, subgrafoVisor, caminoTrazador, matricesGrafo, digrafoVisor, especiales, eulerVisor, arbolRaiz, recorridos, expresionVisor, reduccionVisor } from '../widgets/u6.js';
+import { TP1_II, TP3, TP4, SUCESIONES_TP4, TP6, TP17, TP18, HEXA_HOJAS, ARBOL_664, TP22_T1, LISTA_RECORRIDOS } from './u6/figuras.js';
+
+export const intro = 'Grafos y su definición, subgrafos, caminos, matrices, grafos especiales, Euler y Hamilton, digrafos y árboles: los ejercicios del TP 6, con las figuras vueltas a dibujar para que se puedan tocar.';
+
+export const ejercicios = () => [
+  { n: '1', titulo: 'Del φ al dibujo, y la propiedad de los grados', leccion: 'grafos',
+    enunciado: P`i) $V = \{1, 2, 3, 4\}$ con $\varphi$: $\{1,2\}, \{1,3\}, \{1,4\}, \{2,3\}, \{2,4\}, \{3,4\}$. ii) $V = \{a, \dots, h\}$ con $\varphi$: $\{a,c\}, \{a,b\}, \{d,c\}, \{b,d\}, \{e,a\}, \{e,d\}, \{f,e\}, \{e,g\}, \{f,g\}$. Dibujar, clasificar y verificar la propiedad de los grados.`,
+    pasos: [
+      P`**i)** Cada par de vértices está unido exactamente una vez: es $K_4$, **simple** (sin lazos ni paralelas). Cada vértice tiene grado 3: $3 \cdot 4 = 12 = 2 \cdot 6$.`,
+      P`**ii)** Ningún $\varphi(a_i)$ tiene un solo vértice (no hay lazos) y ningún par se repite (no hay paralelas): **simple**. El vértice $h$ no aparece en ninguna arista: está **aislado**.`,
+      P`Grados: $g(a) = 3$, $g(b) = 2$, $g(c) = 2$, $g(d) = 3$, $g(e) = 4$, $g(f) = 2$, $g(g) = 2$, $g(h) = 0$. Suman $18 = 2 \cdot 9$.`,
+    ],
+    probar: grafoDefinicion(TP1_II), pie: 'El grafo ii. Tocá cada columna de la tabla.' },
+  { n: '3', titulo: 'Subgrafos por supresión', leccion: 'grafos',
+    enunciado: P`Del grafo del TP (aristas numeradas del 1 al 12), obtener $\widetilde{G}_c$, $\widetilde{G}_9$, $\widetilde{G}_{V_2}$ con $V_2 = \{a, g\}$ y $\widetilde{G}_{A_2}$ con $A_2 = \{7, 10, 8\}$.`,
+    pasos: [
+      P`$\widetilde{G}_c$: se van $c$ y sus aristas 2, 4, 5, 6, 9. $A_1 = \{1, 3, 7, 8, 10, 11, 12\}$.`,
+      P`$\widetilde{G}_9$: solo se va la arista 9; los siete vértices quedan.`,
+      P`$\widetilde{G}_{V_2}$: se van $a$, $g$ y las aristas 1, 3, 8, 9, 10. $V_1 = \{b, c, d, e, f\}$, $A_1 = \{2, 4, 5, 6, 7, 11, 12\}$.`,
+      P`$\widetilde{G}_{A_2}$: se van las aristas 7, 8 y 10; $g$ queda aislado.`,
+    ],
+    probar: subgrafoVisor(TP3) },
+  { n: '4', titulo: 'Clasificar sucesiones de vértices', leccion: 'caminos',
+    enunciado: P`Clasificar $2,3,4,2$; $a_1,a_3,a_8,a_2$; $6,1,2,4,1,7,6$; $a_3,a_7,a_5,a_2,a_1$; $2,3,4,2,1,4,2$ e indicar la longitud.`,
+    pasos: [
+      P`$2, 3, 4, 2$: **ciclo**, longitud 3.`,
+      P`$a_1, a_3, a_8, a_2$ son los vértices $1, 2, 3, 5, 1$: **ciclo**, longitud 4.`,
+      P`$6, 1, 2, 4, 1, 7, 6$: repite el 1 sin repetir aristas: **circuito** (no ciclo), longitud 6.`,
+      P`$a_3, a_7, a_5, a_2, a_1$ son $2, 3, 4, 5, 1, 2$: **ciclo**, longitud 5.`,
+      P`$2, 3, 4, 2, 1, 4, 2$: usa dos veces $a_6$: camino cerrado **no simple**, longitud 6.`,
+    ],
+    probar: caminoTrazador({ ...TP4, lista: SUCESIONES_TP4 }) },
+  { n: '5', titulo: 'Matrices y caminos en el grafo ii', leccion: 'caminos',
+    enunciado: P`Matrices de adyacencia y de incidencia; sumas de filas y columnas. En el grafo ii: i) ¿un camino elemental pero no simple de $a$ a $e$? ii) ¿uno simple de longitud mayor que 1? iii) ¿un circuito de $e$ a $e$ que no sea ciclo? iv) ¿un ciclo de $e$ a $e$?`,
+    pasos: [
+      P`La de **incidencia** alcanza para representar cualquier grafo; la de adyacencia, solo si no hay paralelas. En la de incidencia cada fila suma el grado y cada columna, 2.`,
+      P`**i)** No existe: si un camino no repite vértices, tampoco puede repetir aristas. Todo elemental es simple.`,
+      P`**ii)** $a, c, d, e$: aristas $a_1, a_3, a_6$, longitud 3.`,
+      P`**iii)** $e, a, c, d, e, f, g, e$: siete aristas distintas, pero pasa por $e$ en el medio. Circuito, no ciclo.`,
+      P`**iv)** $e, f, g, e$: ciclo de longitud 3.`,
+    ],
+    probar: matricesGrafo(TP1_II) },
+  { n: '6', titulo: 'Un digrafo', leccion: 'digrafos',
+    enunciado: P`$V = \{a, b, c, d, e, f\}$, $\varphi$: $(c,d), (a,b), (d,b), (c,b), (b,e), (a,e), (b,a)$. Lazos, aislados, adyacencias, paralelas, tipo, matrices, caminos y ciclos.`,
+    pasos: [
+      P`No hay lazos. $f$ está **aislado**. $a$ y $b$ son adyacentes ($a_2$); $a_2$ y $a_5$ son aristas adyacentes (comparten $b$).`,
+      P`No hay paralelas, pero $a_2 = (a, b)$ y $a_7 = (b, a)$ son **antiparalelas**: no es un digrafo simple.`,
+      P`Caminos: $c, d, b, e$ (longitud 3) y $a, b, e$ (longitud 2).`,
+      P`Ciclos: solo $a, b, a$ (longitud 2, por $a_2$ y $a_7$). No hay otro: $c$ es fuente (no se vuelve a él) y $e$ es pozo (no se sale de él).`,
+    ],
+    probar: digrafoVisor(TP6) },
+  { n: '8, 9 y 10', titulo: 'Contar aristas y grados', leccion: 'especiales',
+    enunciado: P`8 b) Aristas de $K_n$. 9) ¿Existen? a) 10 vértices de grados 1, 2, 5, 3, 1, 2, 3, 3, 2, 4. c) regular con 5 vértices y 10 aristas. e) completo con 45 aristas. g) bipartito completo con 8 vértices y 15 aristas. 10) a) el séptimo grado b) aristas de un 3-regular de 10 vértices c) un $K_{n,m}$ con 9 vértices de grado 4 d) aristas de $K_{25}$.`,
+    pasos: [
+      P`**8 b)** $a_n = \frac{n(n-1)}{2}$; recursiva: $a_1 = 0$, $a_n = a_{n-1} + (n - 1)$.`,
+      P`**9 a)** La suma es 26, par: puede existir (13 aristas), y de hecho se puede armar un grafo simple con esos grados. **9 c)** $\frac{5k}{2} = 10$: $k = 4$, es $K_5$. **9 e)** $\frac{n(n-1)}{2} = 45$: $K_{10}$. **9 g)** $n + m = 8$, $nm = 15$: $K_{3,5}$.`,
+      P`**10 a)** $2 \cdot 12 - (3 + 10 + 6) = 5$. **10 b)** $\frac{10 \cdot 3}{2} = 15$. **10 c)** 4 vértices de grado 9, 13 en total ($K_{9,4}$). **10 d)** $\frac{25 \cdot 24}{2} = 300$.`,
+    ],
+    probar: especiales({ tipo: 'K', n: 6 }) },
+  { n: '11', titulo: 'Puentes, istmos, Euler y Hamilton', leccion: 'euler',
+    enunciado: P`El hexágono con una hoja colgada de cada vértice.`,
+    pasos: [
+      P`Puentes: las seis aristas de las hojas. Istmos: los seis vértices del hexágono.`,
+      P`Doce vértices de grado impar (seis de grado 3 y seis de grado 1): ni camino ni circuito de Euler.`,
+      P`Las hojas impiden el ciclo de Hamilton, y como hay más de dos hojas, tampoco hay camino de Hamilton.`,
+    ],
+    probar: eulerVisor(HEXA_HOJAS) },
+  { n: '17', titulo: 'Un digrafo dado por su matriz', leccion: 'digrafos',
+    enunciado: P`El digrafo simple de matriz de adyacencia $M$: filas $0100000$, $0010100$, $0001100$, $0000010$, $0000011$, $0000000$, $0000000$. Pozos, fuentes, grados, propiedades, Euler y Hamilton.`,
+    pasos: [
+      P`Aristas: $(1,2), (2,3), (2,5), (3,4), (3,5), (4,6), (5,6), (5,7)$.`,
+      P`$g^+$ (filas): $1, 2, 2, 1, 2, 0, 0$. $g^-$ (columnas): $0, 1, 1, 1, 2, 2, 1$. Fuente: 1. Pozos: 6 y 7.`,
+      P`$\sum g^+ = \sum g^- = 8 = |A|$, y los netos suman 0.`,
+      P`Sin circuito de Euler ($g^+ \neq g^-$ en varios vértices) y sin ciclo de Hamilton (tiene fuente y pozos).`,
+    ],
+    probar: digrafoVisor(TP17) },
+  { n: '18', titulo: 'Euler en un digrafo', leccion: 'digrafos',
+    enunciado: P`El digrafo de la matriz de incidencia del TP (aristas $a$ a $i$; 1 en el vértice inicial, $-1$ en el terminal). ¿Pozos, fuentes? ¿Circuito de Euler? ¿Ciclo de Hamilton?`,
+    pasos: [
+      P`Leyendo cada columna: $a = (1,2)$, $b = (2,1)$, $c = (1,3)$, $d = (4,1)$, $e = (3,5)$, $f = (5,4)$, $g = (4,5)$, $h = (5,6)$, $i = (6,4)$.`,
+      P`Todos los vértices tienen $g^+ = g^-$ (el 1, el 4 y el 5, dos y dos; los demás, uno y uno). No hay pozos ni fuentes.`,
+      P`Es conexo y balanceado: **tiene circuito de Euler**, por ejemplo $1, 2, 1, 3, 5, 4, 5, 6, 4, 1$.`,
+      P`**No tiene ciclo de Hamilton:** al 2 solo se llega desde el 1 y solo se sale hacia el 1, así que un ciclo pasaría dos veces por el 1. Sí hay camino de Hamilton: $2, 1, 3, 5, 6, 4$.`,
+    ],
+    probar: eulerVisor(TP18) },
+  { n: '20 a y c', titulo: '¿Árbol con raíz?', leccion: 'arboles',
+    enunciado: P`a) $h \to e, g, i$; $i \to c$; $c \to f, b$; $f \to a$; $b \to d$. c) $i \to a, f, g$; $a \to c$; $f \to b$; $g \to h, e$; $h \to d$.`,
+    pasos: [
+      P`En los dos, el grafo asociado es conexo y sin ciclos (9 vértices, 8 aristas): son árboles dirigidos.`,
+      P`**a)** A $h$ no le llega nada y a cada uno de los demás exactamente una flecha: árbol con raíz $h$.`,
+      P`**c)** Lo mismo con $i$: árbol con raíz $i$, de altura 3 (es la figura 6.64 de la teoría).`,
+    ],
+    probar: arbolRaiz(ARBOL_664), pie: 'El c). Tocá otro vértice para colgar el árbol de él.' },
+  { n: '22', titulo: 'Recorridos', leccion: 'recorridos',
+    enunciado: P`Recorrer $T_1$ y $T_2$ en preorden, entreorden y posorden.`,
+    pasos: [
+      P`$T_1$: preorden $a\,b\,d\,h\,e\,j\,c\,f\,g\,i\,l$; entreorden $h\,d\,b\,e\,j\,a\,f\,c\,i\,g\,l$; posorden $h\,d\,j\,e\,b\,f\,i\,l\,g\,c\,a$.`,
+      P`$T_2$: preorden $b\,e\,d\,h\,j\,a\,c\,f\,g\,i$; entreorden $d\,h\,e\,j\,b\,a\,f\,c\,i\,g$; posorden $h\,d\,j\,e\,f\,i\,g\,c\,a\,b$.`,
+    ],
+    probar: recorridos({ arbol: TP22_T1, lista: LISTA_RECORRIDOS }) },
+  { n: '23 y 24', titulo: 'Árboles de expresiones y notaciones', leccion: 'recorridos',
+    enunciado: P`23 a) $\dfrac{\sqrt{2 + 3x}}{\frac{3}{y} - 1}$ b) $\dfrac{3 - y - 2x}{x^2} - 5$. 24 iii) $\times - 2 \times 3 \uparrow 2\ a \uparrow + b\ c\ 2$ iv) $(((y - (3 \times x)) + 1) \uparrow 2) \div ((x \uparrow (1 \div 3)) + (x - y))$`,
+    pasos: [
+      P`**23 a)** La raíz es la división principal. $\sqrt{2 + 3x} = (2 + 3x) \uparrow (1 \div 2)$. Prefija: $\div \uparrow + 2 \times 3\ x \div 1\ 2 - \div 3\ y\ 1$. Posfija: $2\ 3\ x \times + 1\ 2 \div \uparrow 3\ y \div 1 - \div$.`,
+      P`**23 b)** La raíz es la última resta. Prefija: $- \div - - 3\ y \times 2\ x \uparrow x\ 2\ 5$. Posfija: $3\ y - 2\ x \times - x\ 2 \uparrow \div 5 -$.`,
+      P`**24 iii)** Empieza con operador y termina con número: **prefija**. Es $(2 - 3 \cdot 2^a) \cdot (b + c)^2$. Infija: $(2 - (3 \times (2 \uparrow a))) \times ((b + c) \uparrow 2)$; posfija: $2\ 3\ 2\ a \uparrow \times - b\ c + 2 \uparrow \times$.`,
+      P`**24 iv)** Está en **infija**. Prefija: $\div \uparrow + - y \times 3\ x\ 1\ 2 + \uparrow x \div 1\ 3 - x\ y$. Posfija: $y\ 3\ x \times - 1 + 2 \uparrow x\ 1\ 3 \div \uparrow x\ y - + \div$.`,
+    ],
+    probar: expresionVisor({ expresion: '(2 + 3x) ↑ (1 ÷ 2) ÷ (3 ÷ y − 1)', lista: [['23 a', '(2 + 3x) ↑ (1 ÷ 2) ÷ (3 ÷ y − 1)'], ['23 b', '(3 − y − 2x) ÷ x ↑ 2 − 5'], ['24 iii', '× − 2 × 3 ↑ 2 a ↑ + b c 2'], ['24 iv', '(((y − (3 × x)) + 1) ↑ 2) ÷ ((x ↑ (1 ÷ 3)) + (x − y))']] }),
+    pie: 'Se puede escribir en cualquiera de las tres notaciones.' },
+  { n: '25', titulo: 'Evaluar con datos escondidos', leccion: 'recorridos',
+    enunciado: P`Si $6\ a \div = 2$ y $+\ a \times b\ 2 = 5$, calcular $a\ 2 \uparrow b\ 7 \times 2 +\ +$ (en el TP falta el último $+$; ver las notas).`,
+    pasos: [
+      P`$6 \div a = 2$ da $a = 3$; $a + 2b = 5$ da $b = 1$.`,
+      P`Por etapas: $3\ 2 \uparrow$ es 9 y $1\ 7 \times$ es 7; después $7\ 2 +$ es 9; al final $9 + 9 = 18$.`,
+    ],
+    probar: reduccionVisor({ texto: '3 2 ↑ 1 7 × 2 + +' }), pie: 'Con a = 3 y b = 1 ya reemplazados.' },
+];
