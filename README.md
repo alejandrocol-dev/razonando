@@ -1,19 +1,27 @@
-# Razonando
+# Razonando Ando
 
-![Captura de la portada](captura.png)
+Guía de estudio interactiva de **Lógica y Estructuras Discretas / Matemática Discreta** (UTN-FRT).
 
-Guía de estudio interactiva de **Lógica y Estructuras Discretas / Matemática Discreta** (UTN-FRT), hecha por estudiantes a partir del material de la cátedra. Recorre las seis unidades en el orden de la cátedra, de las proposiciones a los grafos. No reemplaza la bibliografía: la ordena y la vuelve tocable.
+![Portada de la guía](capturas/portada.png)
 
-- 38 lecciones cortas con teoría, gráficos para tocar y práctica que se corrige sola.
-- Los TP resueltos paso a paso y un laboratorio con herramientas para verificar ejercicios.
-- Un machete con todas las fórmulas de la materia y las erratas encontradas en los apuntes.
+Razonando Ando nace para ordenar el material de la cátedra y que fuera más fácil de estudiar: recorre las seis unidades en el orden de la materia, de las proposiciones a los grafos. No reemplaza la bibliografía: la ordena y la vuelve tocable.
 
-## Probarla en local
+**Se puede probar en** [UTN Ando](https://utn-ando.github.io/), un proyecto de Franco704 hecho para ayudar a estudiantes de Ingeniería en Sistemas de Información, donde podrás encontrar otras guías de materias que realizaron otros estudiantes.
 
-Es un sitio estático, sin compilación. Con Python instalado:
+## Las lecciones
 
-```
-python servir.py
-```
+![Lección con un circuito de llaves interactivo](capturas/leccion.png)
 
-y abrir <http://localhost:8770>. Las pruebas corren con `node tests/<archivo>.test.js`.
+38 lecciones cortas con teoría, gráficos para tocar y práctica que se corrige sola: circuitos lógicos que se arman solos a partir de la fórmula, grafos que se dibujan, deducciones paso a paso.
+
+## Los TP resueltos
+
+![Trabajo práctico resuelto paso a paso](capturas/tp.png)
+
+Los trabajos prácticos resueltos paso a paso, con las figuras redibujadas para tocarlas, y un laboratorio con herramientas para verificar ejercicios: tablas de verdad, conjuntos, relaciones, sucesiones y grafos.
+
+## El machete
+
+![Machete con las fórmulas de la materia](capturas/machete.png)
+
+Todas las fórmulas juntas para repasar antes del parcial, más las erratas encontradas en los apuntes.
