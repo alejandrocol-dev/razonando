@@ -13,7 +13,7 @@
 
 :root {
   --fuente: 'Instrument Sans', 'Simbolos', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --titular: 'Bodoni Moda', 'Simbolos', Didot, 'Bodoni MT', Georgia, serif;
+  --titular: 'Spectral', 'Simbolos', Georgia, 'Times New Roman', serif;
   --mono: 'Chivo Mono', 'Simbolos', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --cifra: KaTeX_Main, 'Times New Roman', Times, serif;
 
