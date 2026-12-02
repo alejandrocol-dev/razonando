@@ -25,3 +25,7 @@ Los trabajos prácticos resueltos paso a paso, con las figuras redibujadas para 
 ![Machete con las fórmulas de la materia](capturas/machete.png)
 
 Todas las fórmulas juntas para repasar antes del parcial, más las erratas encontradas en los apuntes.
+
+## ¿Viste algo para mejorar?
+
+Mandá tu PR con confianza: una errata corregida, un ejercicio nuevo, una explicación más clara — todo suma. La guía se hizo para estudiar mejor entre todos, así que cualquier aporte es bienvenido. Y si no sabés por dónde empezar, abrí un issue contando qué viste raro y lo charlamos.
