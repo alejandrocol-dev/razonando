@@ -1,7 +1,7 @@
 // TP 6 · Grafos, digrafos y árboles, resuelto paso a paso. Las figuras están transcriptas en u6/figuras.js.
 
 import { X, P } from './redaccion.js';
-import { grafoDefinicion, subgrafoVisor, caminoTrazador, matricesGrafo, digrafoVisor, especiales, eulerVisor, arbolRaiz, recorridos, expresionVisor, reduccionVisor } from '../widgets/u6.js';
+import { grafoDefinicion, subgrafoVisor, caminoTrazador, matricesGrafo, digrafoVisor, especiales, eulerVisor, isomorfismoVisor, arbolRaiz, recorridos, expresionVisor, reduccionVisor } from '../widgets/u6.js';
 import { TP1_II, TP3, TP4, SUCESIONES_TP4, TP6, TP17, TP18, HEXA_HOJAS, ARBOL_664, TP22_T1, LISTA_RECORRIDOS } from './u6/figuras.js';
 
 export const intro = 'Grafos y su definición, subgrafos, caminos, matrices, grafos especiales, Euler y Hamilton, digrafos y árboles: los ejercicios del TP 6, con las figuras vueltas a dibujar para que se puedan tocar.';
@@ -69,6 +69,22 @@ export const ejercicios = () => [
       P`Las hojas impiden el ciclo de Hamilton, y como hay más de dos hojas, tampoco hay camino de Hamilton.`,
     ],
     probar: eulerVisor(HEXA_HOJAS) },
+  { n: '16', titulo: '¿Son isomorfos?', leccion: 'isomorfismo',
+    enunciado: P`a) Decidir si $G_1$ ($V = \{1, 2, 3, 4\}$, aristas $12, 23, 34, 41, 13$) y $G_2$ ($V = \{a, b, c, d\}$, aristas $ab, ac, ad, bc, cd$) son isomorfos y dar una biyección. b) ¿Y $C_4$ con el grafo de 4 vértices y aristas $xy, yz, zx, zw$?`,
+    pasos: [
+      P`**a)** Coinciden los invariantes: 4 vértices, 5 aristas, grados $(3, 3, 2, 2)$ y ambos tienen 2 triángulos.`,
+      P`Los vértices de grado 3 en $G_1$ son $1$ y $3$, y en $G_2$ son $a$ y $c$. Con $f(1) = a$, $f(2) = b$, $f(3) = c$, $f(4) = d$ se conservan las 5 aristas: **son isomorfos**.`,
+      P`**b)** Ambos tienen 4 vértices y 4 aristas, pero $C_4$ tiene grados $(2, 2, 2, 2)$ y el otro grafo tiene grados $(3, 2, 2, 1)$. Por distinto invariante de grados, **no son isomorfos**.`,
+    ],
+    probar: isomorfismoVisor({
+      uno: { V: '1 2 3 4', A: '1-2 2-3 3-4 4-1 1-3' },
+      dos: { V: 'a b c d', A: 'a-b a-c a-d b-c c-d' },
+      lista: [
+        ['a) Isomorfos', [{ V: '1 2 3 4', A: '1-2 2-3 3-4 4-1 1-3' }, { V: 'a b c d', A: 'a-b a-c a-d b-c c-d' }]],
+        ['b) No isomorfos', [{ V: '1 2 3 4', A: '1-2 2-3 3-4 4-1' }, { V: 'x y z w', A: 'x-y y-z z-x z-w' }]],
+      ],
+    }),
+    pie: 'Tocá un vértice para ver su imagen y sus vecinos.' },
   { n: '17', titulo: 'Un digrafo dado por su matriz', leccion: 'digrafos',
     enunciado: P`El digrafo simple de matriz de adyacencia $M$: filas $0100000$, $0010100$, $0001100$, $0000010$, $0000011$, $0000000$, $0000000$. Pozos, fuentes, grados, propiedades, Euler y Hamilton.`,
     pasos: [

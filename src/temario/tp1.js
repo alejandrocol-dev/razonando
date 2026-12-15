@@ -1,7 +1,7 @@
 // TP 1 · Lógica proposicional y de predicados, resuelto paso a paso.
 
 import { X, P, TABLA } from './redaccion.js';
-import { tablaVerdad, derivacion, razonamientoVisor } from '../widgets/u1.js';
+import { tablaVerdad, derivacion, razonamientoVisor, circuito } from '../widgets/u1.js';
 
 export const intro = 'Proposiciones, conectivos, tablas de verdad, leyes lógicas, razonamientos y cuantificadores: los ejercicios del TP 1, resueltos con las herramientas de la unidad.';
 
@@ -45,6 +45,15 @@ export const ejercicios = () => [
       X`**c)** ${derivacion('(p ∨ q) ∧ (r → q)', [['(p ∨ q) ∧ (¬r ∨ q)', 'del condicional'], ['(q ∨ p) ∧ (q ∨ ¬r)', 'conmutativa'], ['q ∨ (p ∧ ¬r)', 'distributiva'], ['(p ∧ ¬r) ∨ q', 'conmutativa']])}`,
       X`**d)** ${derivacion('(p ⊻ q) ∨ q', [['((p ∧ ¬q) ∨ (¬p ∧ q)) ∨ q', 'definición de ⊻'], ['(p ∧ ¬q) ∨ ((¬p ∧ q) ∨ q)', 'asociativa'], ['(p ∧ ¬q) ∨ q', 'absorción'], ['(p ∨ q) ∧ (¬q ∨ q)', 'distributiva'], ['p ∨ q', 'inversos y neutro']])}`,
     ] },
+  { n: '6', titulo: 'Circuitos de llaves y compuertas', leccion: 'circuitos',
+    enunciado: P`Escribir la fórmula lógica del circuito con $p$ en serie con el paralelo de $q$ y $\neg r$, y decidir si pasa corriente cuando $p = 1$, $q = 0$ y $r = 0$.`,
+    pasos: [
+      P`En serie corresponde a conjunción ($\land$) y en paralelo a disyunción ($\lor$): la fórmula es $p \land (q \lor \neg r)$.`,
+      P`Con $p = 1$, $q = 0$ y $r = 0$: $\neg r = 1$, entonces $q \lor \neg r = 0 \lor 1 = 1$, y $p \land 1 = 1$. **Pasa corriente.**`,
+      P`Con compuertas lógicas: una NOT para $r$, una OR con $q$ y $\neg r$, y por último una AND con $p$.`,
+    ],
+    probar: circuito({ formula: 'p ∧ (q ∨ ¬r)', editable: true, lista: ['p ∧ (q ∨ ¬r)', '(p ∨ q) ∧ ¬p', 'p ⊻ q'] }),
+    pie: 'Tocá las llaves para abrir o cerrar y mirá si se enciende la salida.' },
   { n: '7', titulo: 'Condiciones en un programa', leccion: 'proposiciones',
     enunciado: P`i) Con $m = 3$ y $n = 8$ al inicio, seguir los enunciados a) a d) (cada uno parte de los valores que dejó el anterior). ii) ¿Cuántas veces se ejecuta {{X := X + 1}}?`,
     pasos: [
