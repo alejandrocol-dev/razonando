@@ -6,6 +6,14 @@ import { tablaOperacion, dosOperaciones, divisoresVisor } from '../widgets/u3.js
 export const intro = 'Propiedades de una operación, grupos, tablas para completar, anillos, cuerpos y álgebras de Boole: los ejercicios del TP 3, con las tablas de la unidad.';
 
 export const ejercicios = () => [
+  { n: '1', titulo: '¿Es una operación cerrada?', leccion: 'operaciones',
+    enunciado: P`Decidir si cada operación es cerrada en el conjunto indicado: a) la resta en $\N$; b) $a * b = a + b + 1$ en $\Z$; c) la tabla de $*$ en $A = \{a, b, c\}$ con todos sus resultados en $A$ salvo $b * c = d$.`,
+    pasos: [
+      P`Una operación binaria $*$ es **cerrada** en $A$ si para todo $x, y \in A$ el resultado $x * y$ también pertenece a $A$.`,
+      P`**a)** **No es cerrada** en $\N$: por ejemplo, $2, 5 \in \N$, pero $2 - 5 = -3 \notin \N$.`,
+      P`**b)** **Sí es cerrada** en $\Z$: la suma de enteros es entera, así que $a + b + 1 \in \Z$ para todo $a, b \in \Z$.`,
+      P`**c)** **No es cerrada** en $A$: el resultado $b * c = d \notin A$ se sale del conjunto.`,
+    ] },
   { n: '3', titulo: 'Una operación definida por una fórmula', leccion: 'propiedades',
     enunciado: P`En $\Z$, $a * b = a + b - 1$. ¿Qué propiedades cumple?`,
     pasos: [

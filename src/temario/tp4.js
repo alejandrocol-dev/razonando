@@ -1,7 +1,7 @@
 // TP 4 · Relaciones binarias, resuelto paso a paso.
 
 import { X, P } from './redaccion.js';
-import { relacionAB, matricesBool, relacionEditor, hasseAnimado } from '../widgets/u4.js';
+import { relacionAB, matricesBool, relacionEditor, hasseAnimado, composicion } from '../widgets/u4.js';
 
 const B = ['−2', '−1', '0', '1', '2', '3', '4', '5'];
 
@@ -28,6 +28,25 @@ export const ejercicios = () => [
       P`$B$ domina a $A$ ($A \leq B$): donde $A$ tiene un 1, $B$ también. $A$ no domina a $B$: por ejemplo, $b_{12} = 1$ y $a_{12} = 0$.`,
     ],
     probar: matricesBool({ A: '1001/0111/0011/0001', B: '1101/1111/0011/1001', op: 'producto' }) },
+  { n: '4', titulo: 'Composición de relaciones', leccion: 'composicion',
+    enunciado: P`En $A = \{1, 2, 3, 4\}$, sean $R_1 = \{(1, 2), (2, 3), (3, 4), (4, 1)\}$ y $R_2 = \{(1, 3), (2, 4), (3, 1)\}$. Hallar $R_2 \circ R_1$ y $R_1 \circ R_2$.`,
+    pasos: [
+      P`$(x, z) \in R_2 \circ R_1$ si hay un $y$ con $(x, y) \in R_1$ y $(y, z) \in R_2$ (primero $R_1$, después $R_2$).`,
+      P`Siguiendo cada par de $R_1$: $1 \to 2 \to 4$ da $(1, 4)$; $2 \to 3 \to 1$ da $(2, 1)$; $3 \to 4$ no sigue en $R_2$; $4 \to 1 \to 3$ da $(4, 3)$. Entonces $R_2 \circ R_1 = \{(1, 4), (2, 1), (4, 3)\}$.`,
+      P`Al revés, en $R_1 \circ R_2$: $1 \to 3 \to 4$, $2 \to 4 \to 1$, $3 \to 1 \to 2$. Resulta $R_1 \circ R_2 = \{(1, 4), (2, 1), (3, 2)\} \neq R_2 \circ R_1$.`,
+    ],
+    probar: composicion({ elementos: ['1', '2', '3', '4'], R1: '0100/0010/0001/1000', R2: '0010/0001/1000/0000' }),
+    pie: 'Cambiá entre R₂ ∘ R₁ y R₁ ∘ R₂ y tocá un par para ver el camino.' },
+  { n: '5', titulo: 'Propiedades en el digrafo y la matriz', leccion: 'propiedades',
+    enunciado: P`En $A = \{1, 2, 3, 4\}$, analizar si la relación de matriz $M_R$ con filas $1100$, $1100$, $0010$, $0011$ es reflexiva, simétrica, antisimétrica y transitiva.`,
+    pasos: [
+      P`**Reflexiva:** la diagonal es toda 1 (cada elemento tiene lazo). **Sí.**`,
+      P`**Simétrica:** $(4, 3) \in R$ pero $(3, 4) \notin R$ ($m_{43} = 1$, $m_{34} = 0$). **No.**`,
+      P`**Antisimétrica:** $(1, 2) \in R$ y $(2, 1) \in R$ con $1 \neq 2$. **No.**`,
+      P`**Transitiva:** en $\{1, 2\}$ están todos los pares; desde $3$ solo se va a $3$; desde $4$ se va a $3$ y $4$, y $(3, 3)$ mantiene el atajo $(4, 3)$. **Sí.**`,
+    ],
+    probar: relacionEditor({ elementos: ['1', '2', '3', '4'], matriz: '1100/1100/0010/0011', editable: true }),
+    pie: 'Tocá los casilleros de la matriz para ver qué propiedad cambia.' },
   { n: '7', titulo: '¿Relación de equivalencia?', leccion: 'equivalencia',
     enunciado: P`En $A = \{1, 2, 3, 4, 5, 6\}$, la relación del digrafo del TP: todos los vértices con lazo; flechas de ida y vuelta entre 1, 3 y 6, y entre 4 y 5. ¿Es de equivalencia? Clases y $A/R$.`,
     pasos: [

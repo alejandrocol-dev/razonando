@@ -1,7 +1,7 @@
 // TP 2 · Conjuntos y análisis combinatorio, resuelto paso a paso.
 
 import { X, P } from './redaccion.js';
-import { encuesta, particionVisor, seleccion } from '../widgets/u2.js';
+import { encuesta, particionVisor, seleccion, potenciaVisor, vennExpresion, arbolConteo } from '../widgets/u2.js';
 
 export const intro = 'Conjuntos por extensión, particiones, encuestas con tres conjuntos y problemas de conteo: los ejercicios del TP 2, con los gráficos de la unidad.';
 
@@ -14,6 +14,41 @@ export const ejercicios = () => [
       P`**b)** $|x| < 3$: $C = \{-2, -1, 0, 1, 2\}$. $x^2 < 7$: como $2^2 = 4 < 7$ y $3^2 = 9 > 7$, $D = \{-2, -1, 0, 1, 2\}$.`,
       P`$C = D$: no son disjuntos, y cada uno está incluido en el otro ($C \subseteq D$ y $D \subseteq C$).`,
     ] },
+  { n: '2', titulo: 'Inclusión, pertenencia y conjunto potencia', leccion: 'inclusion',
+    enunciado: P`Sea $A = \{a, \{b\}, c\}$. a) Decidir si son verdaderas o falsas: $\{a\} \in A$, $\{b\} \in A$, $\{b\} \subseteq A$, $\{\{b\}\} \subseteq A$, $\varnothing \subseteq A$. b) Escribir $P(B)$ para $B = \{a, b, c\}$ y verificar su cardinal.`,
+    pasos: [
+      P`**a)** $\{a\} \in A$ es **F** ($a$ es elemento de $A$, no $\{a\}$). $\{b\} \in A$ es **V** (figura tal cual como elemento de $A$). $\{b\} \subseteq A$ es **F** (haría falta $b \in A$, y en $A$ está $\{b\}$, no $b$).`,
+      P`$\{\{b\}\} \subseteq A$ es **V** (su único elemento es $\{b\}$, que pertenece a $A$). $\varnothing \subseteq A$ es **V** (el vacío está incluido en todo conjunto).`,
+      P`**b)** Como $|B| = 3$, $|P(B)| = 2^3 = 8$: $P(B) = \{\varnothing, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}$.`,
+    ],
+    probar: potenciaVisor({ elementos: ['a', 'b', 'c'] }), pie: 'Tocá los elementos para armar los subconjuntos de P(B).' },
+  { n: '4', titulo: 'Operaciones y diagramas de Venn', leccion: 'operaciones',
+    enunciado: P`Con $U = \{1, 2, 3, 4, 5, 6\}$, $A = \{1, 2, 3, 4\}$, $B = \{3, 4, 5\}$ y $C = \{2, 4, 6\}$, calcular $(A \cup B) - C$ y $(A \oplus B) \cap C$, y ubicar sus regiones en el diagrama de Venn.`,
+    pasos: [
+      P`$A \cup B = \{1, 2, 3, 4, 5\}$. Al sacarle los elementos de $C = \{2, 4, 6\}$, quedan $(A \cup B) - C = \{1, 3, 5\}$.`,
+      P`La diferencia simétrica $A \oplus B$ son los elementos que están en $A$ o en $B$, pero no en ambos: $A \oplus B = \{1, 2, 5\}$.`,
+      P`Al intersecar con $C = \{2, 4, 6\}$, el único elemento en común es el 2: $(A \oplus B) \cap C = \{2\}$.`,
+    ],
+    probar: vennExpresion({ expresion: '(A ∪ B) − C', conjuntos: ['A', 'B', 'C'], editable: true, lista: ['(A ∪ B) − C', '(A ⊕ B) ∩ C', "A ∩ B' ∩ C'"] }),
+    pie: 'Elegí cada expresión o escribí la tuya para ver qué región sombrea.' },
+  { n: '5', titulo: 'Simplificar y demostrar con leyes', leccion: 'leyes',
+    enunciado: P`Demostrar usando leyes del álgebra de conjuntos: a) $(A - B) \cap (A - C) = A - (B \cup C)$. b) $(A \cup B) \cap (A \cup B') = A$.`,
+    pasos: [
+      P`**a)** Se pasa cada diferencia a intersección con el complemento: $(A - B) \cap (A - C) = (A \cap B') \cap (A \cap C')$.`,
+      P`Por asociativa, conmutativa e idempotencia ($A \cap A = A$): $A \cap (B' \cap C')$.`,
+      P`Por De Morgan ($B' \cap C' = (B \cup C)'$): $A \cap (B \cup C)' = A - (B \cup C)$.`,
+      P`**b)** Por distributiva: $(A \cup B) \cap (A \cup B') = A \cup (B \cap B')$.`,
+      P`Por complemento ($B \cap B' = \varnothing$) y neutro ($A \cup \varnothing = A$): queda $A$.`,
+    ] },
+  { n: '6', titulo: 'Principios de multiplicación y adición', leccion: 'conteo',
+    enunciado: P`a) Un menú tiene 3 entradas, 2 platos principales y 2 postres. ¿Cuántos menús completos se pueden armar? b) ¿Cuántas patentes de 2 letras (de 26) seguidas de 3 dígitos se pueden formar si los dígitos no se pueden repetir? c) Si alguien elige o bien una película (entre 5) o bien una serie (entre 4), ¿cuántas opciones tiene?`,
+    pasos: [
+      P`**a)** Son tres elecciones sucesivas e independientes: por el **principio de multiplicación**, $3 \cdot 2 \cdot 2 = $ **12** menús.`,
+      P`**b)** Las letras se pueden repetir ($26 \cdot 26$) y los dígitos no ($10 \cdot 9 \cdot 8$): $26^2 \cdot 10 \cdot 9 \cdot 8 = 676 \cdot 720 = $ **486.720** patentes.`,
+      P`**c)** Elige una cosa o la otra (opciones excluyentes): por el **principio de adición**, $5 + 4 = $ **9** opciones.`,
+    ],
+    probar: arbolConteo({ etapas: [['Entrada 1', 'Entrada 2', 'Entrada 3'], ['Principal 1', 'Principal 2'], ['Postre 1', 'Postre 2']], nombres: ['Entrada', 'Principal', 'Postre'] }),
+    pie: 'Cada rama del árbol es un menú completo: 3 × 2 × 2 = 12.' },
   { n: '7', titulo: '¿Es una partición?', leccion: 'cardinal',
     enunciado: P`$A = \{a, b, c, d, e, f, g, h, i, j, k\}$. ¿Cuáles son particiones de $A$? a) $\{\{a,b,c,d\}, \{e,f,g\}, \{i\}, \{g,h,j,k\}\}$ b) $\{\{a,b,c,d\}, \{e,f,g\}, \{i,j,k\}\}$ c) $\{\{a,c,e\}, \{g,i,k\}, \{b,d,f,h,j\}\}$ d) $\{\{c,e\}, \{a,h\}, \{g,i,k\}, \{b,d\}, \{f,j\}\}$`,
     pasos: [
