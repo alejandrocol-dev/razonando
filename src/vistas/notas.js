@@ -142,6 +142,13 @@ const GUIA = {
       Grupo | asociativa, neutro e inversos
       Grupo abeliano | y además conmutativa
     `, h('p', { class: 'guia-pie' }, 'Es la versión de la cátedra (Gentile). Otros libros llaman monoide al semigrupo con unidad.')),
+    bloque('Subgrupo', TABLA`
+      @compacta
+      Condición | En símbolos
+      No vacío | $H \neq \varnothing$ ($e \in H$)
+      Cerrado | $a, b \in H \Rightarrow a \ast b \in H$
+      Inversos | $a \in H \Rightarrow a' \in H$
+    `, h('p', { class: 'guia-pie' }, rico('Criterio compacto: $H \\neq \\varnothing$ y $\\forall a, b \\in H:\\ a \\ast b\' \\in H$.'))),
     ancho(bloque('Dos operaciones', TABLA`
       @compacta
       Estructura | Pide
@@ -159,6 +166,7 @@ const GUIA = {
       Imagen | los $y$ que tienen algún $x$ relacionado
       Composición | $(x, z) \in R_2 \circ R_1$ si hay un $y$ con $x\,R_1\,y$ y $y\,R_2\,z$
       Su matriz | $M_{R_2 \circ R_1} = M_{R_1} \odot M_{R_2}$ y $M_{R^n} = M_R \odot \dots \odot M_R$
+      Función ($A \to B$) | todo $x \in A$ tiene una única imagen $y \in B$ (existencia y unicidad)
     `),
     ancho(bloque('Propiedades', TABLA`
       @compacta
@@ -174,6 +182,13 @@ const GUIA = {
       De equivalencia | reflexiva, simétrica y transitiva | clases de equivalencia (una partición de $A$)
       De orden amplio | reflexiva, antisimétrica y transitiva | el diagrama de Hasse
     `, h('p', { class: 'guia-pie' }, rico('Clase de $a$: $[a] = \\{x \\in A : x\\,R\\,a\\}$. El conjunto cociente $A/R$ es el conjunto de las clases.'))),
+    bloque('Diagrama de Hasse y extremos', TABLA`
+      @compacta
+      Concepto | Regla
+      Armar Hasse | sacar lazos, quitar aristas transitivas y dibujar hacia arriba sin flechas
+      Mínimo / Máximo | debajo de todos / arriba de todos (únicos si existen)
+      Minimal / Maximal | sin nadie debajo / sin nadie arriba
+    `, h('p', { class: 'guia-pie' }, rico('Orden total: todo par de elementos es comparable (el diagrama es una cadena).'))),
   ],
   5: () => [
     bloque('Progresiones', TABLA`
@@ -214,6 +229,7 @@ const GUIA = {
       Suma de los grados | $\sum_{v \in V} g(v) = 2\,|A|$ (un lazo suma 2)
       Vértices de grado impar | siempre son una cantidad par
       Grafo completo $K_n$ | $|A| = \dfrac{n\,(n - 1)}{2}$
+      Bipartito completo $K_{n,m}$ | $|A| = n \cdot m$, con $|V| = n + m$
       Digrafos | $\sum g^+(v) = \sum g^-(v) = |A|$
     `),
     bloque('Euler y Hamilton', TABLA`
@@ -237,6 +253,12 @@ const GUIA = {
       Entreorden | izquierdo, raíz, derecho | infija (la usual)
       Posorden | izquierdo, derecho, raíz | posfija (polaca inversa)
     `),
+    bloque('Isomorfismo', TABLA`
+      @compacta
+      Concepto | Qué se verifica
+      Definición | biyección $f: V_1 \to V_2$ que conserva adyacencias
+      Invariantes | $|V|$, $|A|$, grados, conexidad, ciclos de largo $k$
+    `, h('p', { class: 'guia-pie' }, rico('Si falla un invariante, no son isomorfos; si coinciden todos, igual hay que dar $f$.'))),
   ],
 };
 
