@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { analizar, aTexto, evaluar, tabla, clasificar, equivalentes, implica, razonamiento, variables, principal, casos, equivale, tex } from '../src/logica/formulas.js';
+import { analizar, aTexto, aTex, evaluar, tabla, clasificar, equivalentes, implica, razonamiento, variables, principal, casos, equivale, tex, prolijo, subformulas, intentar } from '../src/logica/formulas.js';
 
 const F = analizar;
 // Jerarquía de la cátedra (actividad 1.2): el conectivo principal.
@@ -65,5 +65,14 @@ assert.deepEqual(R(['¬p', '¬p → q'], '¬q').contraejemplo, { p: 0, q: 1 });
 assert.deepEqual(casos(F('(¬p ∧ r) → q'), 0), [{ p: 0, q: 0, r: 1 }]);
 assert.deepEqual(casos(F('(p ∧ q ∧ r) → (s ∨ t)'), 0), [{ p: 1, q: 1, r: 1, s: 0, t: 0 }]);
 assert.equal(evaluar(F('V ∧ ¬F'), {}), 1);
+assert.deepEqual(subformulas(F('(p ∧ q) ∨ (p ∧ q)')).map((x) => aTexto(x)), ['p ∧ q', '(p ∧ q) ∨ (p ∧ q)']);
+assert.deepEqual(subformulas(F('p')), []);
+assert.equal(aTex(F('~(p & q) -> r')), '\\neg (p \\land q) \\to r');
+assert.equal(aTex(F('p v q ^ r'), { minimo: true }), 'p \\lor q \\land r');
+assert.equal(prolijo('p v q ^ ~r'), 'p ∨ (q ∧ ¬r)');
+assert.equal(prolijo('p v q ^ ~r', { minimo: true }), 'p ∨ q ∧ ¬r');
+assert.equal(intentar('p → q').error, undefined);
+assert.equal(aTexto(intentar('p → q').arbol), 'p → q');
+assert.match(intentar('p ∧').error, /incompleta/);
 assert.throws(() => F('p ∧'), /incompleta/); assert.throws(() => F('(p ∧ q'), /cerrar/); assert.throws(() => F('p q'), /conectivo/);
 console.log('logica: ok');

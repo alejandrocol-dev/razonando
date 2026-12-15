@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { analizar, aTexto, regiones, evaluar, iguales, formulaDe, potencia, esParticion, producto, regionesDeEncuesta, nombres } from '../src/conjuntos/conjuntos.js';
+import { analizar, aTexto, aTex, regiones, mismasRegiones, evaluar, iguales, formulaDe, potencia, esParticion, producto, regionesDeEncuesta, nombres, intentar } from '../src/conjuntos/conjuntos.js';
 import { factorial, P, Prep, C, permutaciones, combinaciones, pascal } from '../src/conjuntos/conteo.js';
 
 const A = analizar;
@@ -54,5 +54,12 @@ assert.equal(permutaciones(['a', 'b', 'c', 'd'], 3).length, 24); assert.equal(pe
 assert.equal(permutaciones([1, 2], 3, true).length, 8);
 assert.deepEqual(combinaciones(['a', 'b', 'c', 'd'], 2).map((x) => x.join('')), ['ab', 'ac', 'ad', 'bc', 'bd', 'cd']);
 assert.deepEqual(pascal(4), [1, 4, 6, 4, 1]);
+assert.ok(mismasRegiones(A("(A u B)'"), A("A' n B'")));
+assert.ok(!mismasRegiones(A('A - B'), A('B - A')));
+assert.equal(aTex(A("A n B'")), "A \\cap B'");
+assert.equal(aTex(A('(A u B) - C')), '(A \\cup B) - C');
+assert.equal(intentar('A ∪ B').error, undefined);
+assert.equal(aTexto(intentar('A ∪ B').arbol), 'A ∪ B');
+assert.ok(typeof intentar('A ∪').error === 'string');
 assert.throws(() => P(10, -3)); assert.throws(() => A('A ∪')); assert.throws(() => A('a ∪ B'));
 console.log('conjuntos: ok');
